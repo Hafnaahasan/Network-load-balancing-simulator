@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Load Balancing Simulator</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="app-container">
+      <aside class="sidebar glass-panel">
+        <header>
+          <h1>Load Balancer Sim</h1>
+          <p class="subtitle">Real-time network distribution</p>
+        </header>
+        
+        <div class="control-group">
+          <label for="algorithm-select">Algorithm</label>
+          <select id="algorithm-select" class="styled-select">
+            <option value="round-robin">Round Robin</option>
+            <option value="least-connections">Least Connections</option>
+            <option value="random">Random</option>
+          </select>
+          <p class="help-text" id="algorithm-desc">Distributes requests sequentially.</p>
+        </div>
+
+        <div class="control-group">
+          <label for="request-rate">Traffic Rate (req/sec): <span id="rate-value">5</span></label>
+          <input type="range" id="request-rate" min="1" max="20" value="5" class="styled-slider">
+        </div>
+
+        <div class="control-group">
+          <label for="server-count">Active Servers: <span id="server-count-value">3</span></label>
+          <input type="range" id="server-count" min="1" max="6" value="3" class="styled-slider">
+        </div>
+        
+        <div class="control-actions">
+          <button id="toggle-sim" class="btn btn-primary">Pause Simulation</button>
+          <button id="reset-sim" class="btn btn-secondary">Reset</button>
+        </div>
+        
+        <div class="stats-panel">
+          <h3>Live Statistics</h3>
+          <div class="stat-row">
+            <span>Total Requests:</span>
+            <strong id="stat-total">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Processing Efficiency:</span>
+            <strong id="stat-efficiency">100%</strong>
+          </div>
+          <div class="stat-row">
+            <span>Dropped Packets:</span>
+            <strong id="stat-dropped" class="error-text">0</strong>
+          </div>
+        </div>
+      </aside>
+      
+      <main class="arena-container">
+        <!-- Render surface for the simulation -->
+        <div id="simulation-arena" class="simulation-arena">
+          <!-- Load Balancer Node -->
+          <div class="lb-node" id="load-balancer">
+            <div class="lb-icon">📡</div>
+            <div class="lb-label">Load Balancer</div>
+          </div>
+          
+          <!-- Servers Area -->
+          <div class="servers-container" id="servers-container">
+            <!-- Server nodes injected via JS -->
+          </div>
+          
+          <!-- Network Particles Render Layer -->
+          <div id="particles-layer" class="particles-layer"></div>
+        </div>
+      </main>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
